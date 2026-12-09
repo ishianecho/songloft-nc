@@ -1,0 +1,5 @@
+node_modules
+dist
+static/vendor
+pnpm-lock.yaml
+data

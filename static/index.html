@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>网易云</title>
+    <link rel="icon" href="static/icon.svg" />
+    <link rel="stylesheet" href="static/style.css" />
+    <script src="static/vendor/qrcode.js"></script>
+    <script src="static/vendor/aes-js.js"></script>
+    <script src="static/ncm.js" defer></script>
+    <script src="static/app.js" defer></script>
+  </head>
+  <body>
+    <header class="app-bar">
+      <span class="material-symbols-outlined">music_note</span>
+      <h1 id="app-title">网易云</h1>
+      <span class="spacer"></span>
+      <button type="button" class="btn-icon" id="open-player" hidden>
+        <span class="material-symbols-outlined">play_circle</span>
+      </button>
+    </header>
+
+    <section class="tab-content active" id="tab-account">
+      <div class="container">
+        <h2 class="section-title" data-i18n="tabAccount">账号</h2>
+        <div class="card">
+          <div class="profile-row">
+            <img id="profile-avatar" alt="" hidden />
+            <div class="profile-meta">
+              <p class="profile-name" id="profile-name" data-i18n="notLoggedIn">未登录</p>
+              <p class="profile-sub" id="profile-vip" hidden></p>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-filled" id="login-button">
+              <span class="material-symbols-outlined">qr_code_2</span>
+              <span data-i18n="qrLogin">扫码登录</span>
+            </button>
+            <button type="button" class="btn btn-outlined" id="logout-button" hidden>
+              <span class="material-symbols-outlined">logout</span>
+              <span data-i18n="logout">退出登录</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-content" id="tab-radio">
+      <div class="container">
+        <h2 class="section-title" data-i18n="tabRadio">漫游</h2>
+        <div class="card list-card">
+          <ul class="song-list" id="radio-list"></ul>
+          <div class="empty-state" id="radio-empty">
+            <span class="material-symbols-outlined">radio</span>
+            <span data-i18n="radioEmpty">漫游歌曲会显示在这里</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-content" id="tab-search">
+      <div class="container">
+        <form class="search-bar" id="search-form">
+          <span class="material-symbols-outlined">search</span>
+          <input type="search" id="search-input" maxlength="100" required />
+          <button type="submit" class="btn-icon" data-i18n-title="search">
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </button>
+        </form>
+        <div class="history" id="search-history" hidden></div>
+        <div id="search-results" hidden>
+          <div class="results-header">
+            <h2 class="section-title">
+              <span data-i18n="results">搜索结果</span>
+              <span id="search-count"></span>
+            </h2>
+            <select id="search-sort" class="select" hidden aria-label="排序"></select>
+          </div>
+          <div class="card list-card">
+            <ul class="song-list" id="search-list"></ul>
+            <div class="empty-state" id="search-empty" hidden>
+              <span class="material-symbols-outlined">search_off</span>
+              <span data-i18n="noResults">没有搜索结果</span>
+            </div>
+            <div class="load-more">
+              <button
+                type="button"
+                class="btn btn-text"
+                id="search-more"
+                data-i18n="loadMore"
+                hidden
+              >
+                加载更多
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-content" id="tab-settings">
+      <div class="container">
+        <div id="settings-groups"></div>
+      </div>
+    </section>
+
+    <div class="snackbar" id="feedback" role="status"></div>
+
+    <nav class="tab-bar">
+      <button type="button" class="tab-item active" data-tab="account">
+        <span class="material-symbols-outlined">person</span>
+        <span data-i18n="tabAccount">账号</span>
+      </button>
+      <button type="button" class="tab-item" data-tab="radio">
+        <span class="material-symbols-outlined">radio</span>
+        <span data-i18n="tabRadio">漫游</span>
+      </button>
+      <button type="button" class="tab-item" data-tab="search">
+        <span class="material-symbols-outlined">search</span>
+        <span data-i18n="tabSearch">搜索</span>
+      </button>
+      <button type="button" class="tab-item" data-tab="settings">
+        <span class="material-symbols-outlined">settings</span>
+        <span data-i18n="tabSettings">设置</span>
+      </button>
+    </nav>
+
+    <div class="dialog-overlay" id="login-dialog">
+      <div class="dialog" role="dialog" aria-label="扫码登录">
+        <h2 class="dialog-title" data-i18n="qrLogin">扫码登录</h2>
+        <div class="dialog-content">
+          <canvas id="qr-canvas" width="220" height="220"></canvas>
+          <p class="desc" id="login-status"></p>
+        </div>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-outlined" id="login-retry" data-i18n="regen" hidden>
+            重新生成
+          </button>
+          <button type="button" class="btn btn-filled" id="login-close" data-i18n="close">
+            关闭
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dialog-overlay" id="download-dialog">
+      <div class="dialog" role="dialog" aria-label="下载档位">
+        <h2 class="dialog-title" id="download-title"></h2>
+        <div class="dialog-content">
+          <div class="level-list" id="download-levels"></div>
+        </div>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-text" id="download-cancel" data-i18n="cancel">
+            取消
+          </button>
+          <button type="button" class="btn btn-filled" id="download-confirm" data-i18n="download">
+            下载
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

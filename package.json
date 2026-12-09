@@ -1,0 +1,22 @@
+{
+  "name": "songloft-nc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "songloft-plugin dev",
+    "build": "songloft-plugin build",
+    "postbuild": "jq --slurpfile b dist/_build/plugin.json '.entryHash = $b[0].entryHash | .zipHash = $b[0].zipHash' plugin.json > plugin.json.tmp && mv plugin.json.tmp plugin.json && prettier --write plugin.json",
+    "validate": "songloft-plugin validate",
+    "typecheck": "tsc",
+    "test": "node test/ncm.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@songloft/plugin-builder": "2.22.0",
+    "@songloft/plugin-sdk": "2.18.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.9.3"
+  }
+}

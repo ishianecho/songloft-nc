@@ -1,0 +1,16 @@
+{
+  "$schema": "https://raw.githubusercontent.com/songloft-org/plugin-toolchain/main/schemas/plugin.schema.json",
+  "name": "网易云",
+  "version": "0.1.0",
+  "description": "网易云扫码登录、搜索、私人漫游、导入曲库与分档位下载",
+  "author": "ishian",
+  "license": "MIT",
+  "icon": "icon.svg",
+  "entryPath": "songloft-nc",
+  "main": "main.js",
+  "renderEngine": "webview",
+  "minHostVersion": "2.13.13",
+  "permissions": ["storage", "fs", "songs.read", "songs.write"],
+  "entryHash": "a87be546a9a189b56c13d48a69532880430e06a8b7234f34b0ad0820e1876886",
+  "zipHash": "f629abd8e4f10f1898ee5c6e8570429508f2572b40450b7626045fe05e71b939"
+}
