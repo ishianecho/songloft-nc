@@ -449,26 +449,35 @@ async function openRadio() {
     renderRadioList()
     await player.setPlayMode('order')
     await player.setQueue(result.songIds, { startIndex: 0 })
+    player.onStateChange(watchRadioQueue)
     showFeedback(t.radioStarted)
+    while (radioState.tracks.length < 15) {
+      const more = await apiPost('/api/radio/next', {})
+      let added = 0
+      for (const track of more.songs || []) {
+        if (radioState.tracks.some((existing) => existing.id === track.id)) continue
+        radioState.tracks.push(track)
+        added++
+      }
+      if (!added) break
+      for (const id of more.songIds || []) radioState.ids.add(id)
+      renderRadioList()
+      await player.addToQueue(more.songIds)
+    }
   } catch (error) {
     showFeedback(t.failed.radio + (error?.message || error))
   }
   radioState.starting = false
 }
 
-async function watchRadioQueue() {
-  const player = playerAvailable()
-  if (!player?.getState || radioState.extending || !radioState.ids.size) return
-  let state
-  try {
-    state = await player.getState()
-  } catch {
-    return
-  }
-  if (!state?.queue || state.current_index < 0) return
-  if (state.queue.length - state.current_index > Math.ceil(state.queue.length / 4)) return
-  const currentId = state.queue[state.current_index]?.id
-  if (!radioState.ids.has(currentId)) return
+async function watchRadioQueue(state) {
+  if (state) radioState.pending = state
+  if (radioState.starting || radioState.extending || !radioState.ids.size) return
+  const latest = radioState.pending
+  radioState.pending = undefined
+  if (!latest?.queue || latest.current_index < 0) return
+  if (latest.queue.length - latest.current_index > Math.ceil(latest.queue.length / 4)) return
+  if (!radioState.ids.has(latest.queue[latest.current_index]?.id)) return
   radioState.extending = true
   try {
     const result = await apiPost('/api/radio/next', {})
@@ -479,10 +488,11 @@ async function watchRadioQueue() {
       }
       for (const id of result.songIds) radioState.ids.add(id)
       renderRadioList()
-      await player.addToQueue(result.songIds)
+      await playerAvailable()?.addToQueue(result.songIds)
     }
   } catch {}
   radioState.extending = false
+  await watchRadioQueue()
 }
 
 async function downloadTrack(track, level) {
@@ -748,7 +758,6 @@ function init() {
   renderHistory()
   $('search-more').onclick = loadMoreSearch
   $('login-button').onclick = startLogin
-  setInterval(watchRadioQueue, 10000)
   $('login-retry').onclick = startLogin
   $('login-close').onclick = closeLoginDialog
   $('logout-button').onclick = async () => {

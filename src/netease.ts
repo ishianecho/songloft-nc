@@ -147,7 +147,7 @@ function safeUrl(value: unknown): string {
     : ''
 }
 
-function parseSongs(items: any, limit: number): Track[] {
+function parseSongs(items: any, limit = items.length): Track[] {
   return items.slice(0, limit).flatMap((item: any) => {
     const id = Number(item?.id)
     if (!Number.isSafeInteger(id) || id <= 0 || typeof item?.name !== 'string') return []
@@ -269,11 +269,11 @@ async function searchSongs(
   }
 }
 
-async function listRadioSongs(session: Session, limit: number): Promise<Track[]> {
+async function listRadioSongs(session: Session): Promise<Track[]> {
   const result = await post('/api/v1/radio/get', {}, session)
   const songs = Array.isArray(result.data) ? result.data : result.data?.songs
   if (!Array.isArray(songs)) throw new NeteaseError('radio_unavailable')
-  return parseSongs(songs, limit)
+  return parseSongs(songs)
 }
 
 async function getStreamUrls(
