@@ -134,8 +134,8 @@ async function createSongs(tracks: Track[]): Promise<number[]> {
   return created.map((song: any) => song.id)
 }
 
-async function radioTracks(): Promise<Track[]> {
-  const tracks = await netease.listRadioSongs(requireSession())
+async function radioTracks(limit: number): Promise<Track[]> {
+  const tracks = await netease.listRadioSongs(requireSession(), limit)
   if (!tracks.length) throw new NeteaseError('radio_unavailable')
   return tracks
 }
@@ -194,13 +194,11 @@ globalThis.onHTTPRequest = async (request: any) => {
       })
     }
     if (path === '/api/radio/start' && method === 'POST') {
-      const songs = [...(await radioTracks()), ...(await radioTracks())].filter(
-        (track, index, all) => all.findIndex((other) => other.id === track.id) === index,
-      )
+      const songs = await radioTracks(15)
       return json({ songs, songIds: await createSongs(songs) })
     }
     if (path === '/api/radio/next' && method === 'POST') {
-      const songs = await radioTracks()
+      const songs = await radioTracks(6)
       return json({ songs, songIds: await createSongs(songs) })
     }
     if (path === '/api/settings' && method === 'POST') {

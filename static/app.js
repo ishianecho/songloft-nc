@@ -82,7 +82,7 @@ const L = {
     lyricDisplay: 'Lyrics',
     lyricOriginal: 'Original only',
     lyricTranslation: 'Original + translation',
-    lyricRomaji: 'Original + romaji',
+    lyricRomaji: 'Original + romanization',
     playQuality: 'Default playback quality',
     downloadQuality: 'Default download quality',
     saved: 'Saved',
@@ -465,8 +465,8 @@ async function watchRadioQueue() {
   } catch {
     return
   }
-  if (!state?.queue || state.current_index < 0 || state.queue.length - state.current_index > 2)
-    return
+  if (!state?.queue || state.current_index < 0) return
+  if (state.queue.length - state.current_index > Math.ceil(state.queue.length / 4)) return
   const currentId = state.queue[state.current_index]?.id
   if (!radioState.ids.has(currentId)) return
   radioState.extending = true

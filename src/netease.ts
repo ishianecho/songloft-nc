@@ -269,11 +269,11 @@ async function searchSongs(
   }
 }
 
-async function listRadioSongs(session: Session): Promise<Track[]> {
+async function listRadioSongs(session: Session, limit: number): Promise<Track[]> {
   const result = await post('/api/v1/radio/get', {}, session)
   const songs = Array.isArray(result.data) ? result.data : result.data?.songs
   if (!Array.isArray(songs)) throw new NeteaseError('radio_unavailable')
-  return parseSongs(songs, 12)
+  return parseSongs(songs, limit)
 }
 
 async function getStreamUrls(

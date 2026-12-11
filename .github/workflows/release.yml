@@ -27,8 +27,9 @@ jobs:
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
           ZIP_URL="https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/songloft-nc.jsplugin.zip"
-          jq --arg version "$VERSION" --arg url "$ZIP_URL" --arg source "$GITHUB_SHA" \
-            '.version = $version | .download_url = $url | .releaseSource = $source | .updateUrl = "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/update.json"' \
+          UPDATE_URL="https://github.com/$GITHUB_REPOSITORY/releases/latest/download/update.json"
+          jq --arg version "$VERSION" --arg url "$ZIP_URL" --arg source "$GITHUB_SHA" --arg update "$UPDATE_URL" \
+            '.version = $version | .download_url = $url | .releaseSource = $source | .updateUrl = $update' \
             plugin.json > plugin.json.tmp && mv plugin.json.tmp plugin.json
           jq -n --arg version "$VERSION" --arg url "$ZIP_URL" '{version: $version, download_url: $url}' > update.json
       - run: pnpm build && pnpm validate
