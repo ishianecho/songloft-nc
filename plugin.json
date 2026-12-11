@@ -13,7 +13,7 @@
   "permissions": ["storage", "fs", "songs.read", "songs.write"],
   "entryHash": "39cd6a0104aadec6fb074c0b50acc905d50a0d90d6c5def81217f5682625770d",
   "zipHash": "efa7fabda5b0da92d40fa866cbac199486d2f5ffe7f208d31c967295da2ea89d",
-  "download_url": "https://github.com/ishianecho/songloft-nc/releases/download/v0.1.1/songloft-nc.jsplugin.zip",
-  "releaseSource": "ae6ecf9741bd64d180444586d18ce62f3a667da3",
+  "download_url": "https://github.com/ishianecho/songloft-nc/releases/download/v0.1.2/songloft-nc.jsplugin.zip",
+  "releaseSource": "63f7d71e6cfee35bfa70ff83e3f1b4f933ff664b",
   "updateUrl": "https://github.com/ishianecho/songloft-nc/releases/latest/download/update.json"
 }
