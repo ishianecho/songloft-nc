@@ -12,5 +12,8 @@
   "minHostVersion": "2.13.13",
   "permissions": ["storage", "fs", "songs.read", "songs.write"],
   "entryHash": "a87be546a9a189b56c13d48a69532880430e06a8b7234f34b0ad0820e1876886",
-  "zipHash": "f629abd8e4f10f1898ee5c6e8570429508f2572b40450b7626045fe05e71b939"
+  "zipHash": "f629abd8e4f10f1898ee5c6e8570429508f2572b40450b7626045fe05e71b939",
+  "download_url": "https://github.com/ishianecho/songloft-nc/releases/download/v0.1.0/songloft-nc.jsplugin.zip",
+  "releaseSource": "a158f8927b5ae72b1df7d50ebbbfdb6748ff664b",
+  "updateUrl": "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/update.json"
 }
