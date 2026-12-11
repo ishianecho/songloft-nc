@@ -1,15 +1,12 @@
 # songloft-nc
 
-Simplest NetEase Cloud Music plugin for Songloft — unlike the overly complex existing plugins, this one stays minimal on purpose.
+尽可能简单的网易云音乐 Songloft 插件
 
-## Features
+## 功能
 
-- Search
-- Personal radio
-- Play through the native Songloft player
-- Lyrics provider
-- Per-track download
-- NCM encrypted sources are decrypted transparently on download
+- 搜索
+- 私人漫游
+- 单曲导入、播放或下载
 
 ## Development
 
@@ -18,7 +15,7 @@ pnpm install
 pnpm dev
 ```
 
-Build and test:
+build and run:
 
 ```
 pnpm build
